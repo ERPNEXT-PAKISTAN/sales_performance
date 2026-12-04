@@ -19,6 +19,7 @@ TREE_GROUPINGS = {
 	"Customer Group → Item Group": ("customer_group", "item_group"),
 	"Item Group → Item": ("item_group", "item_code"),
 	MONTHLY_SALES_HIERARCHY: ("sales_person", "territory", "item_group"),
+	"Sales Person → Customer": ("sales_person", "customer"),
 }
 
 
@@ -49,6 +50,8 @@ def execute(filters=None):
 		row.get("item_group") or "", row.get("item_code") or "",
 	))
 	report_data = build_tree_data(data, group_by, period in ("Monthly", "Quarterly"), filters) if grouped else data
+	if grouped:
+		_apply_single_column_hierarchy(columns, report_data, TREE_GROUPINGS[group_by])
 	message = _(
 		"Each row shows the item's target, sales and achievement. In Item mode, each item "
 		"qualifies independently; in grouped mode, the slab is applied after combining "
@@ -83,6 +86,22 @@ def execute(filters=None):
 	# The standard footer averages percentages. Supply a total derived from
 	# aggregate target/actual instead, shared by the screen and exported report.
 	return columns, report_data, message, None, None, True
+
+
+def _apply_single_column_hierarchy(columns, rows, group_fields):
+	for column in columns:
+		if column.get("fieldname") in set(group_fields) | {"item_code"}:
+			column["hidden"] = True
+	item_codes = sorted({row.get("item_code") for row in rows or [] if row.get("item_code")})
+	items = {
+		item.name: item.item_name
+		for item in frappe.get_all("Item", filters={"name": ["in", item_codes or [""]]}, fields=["name", "item_name"])
+	}
+	for row in rows or []:
+		if row.get("_node_type") == "detail" and row.get("item_code"):
+			row["group_value"] = items.get(row["item_code"]) or row["item_code"]
+			row["_link_value"] = row["item_code"]
+			row["_node_type"] = "item_code"
 
 
 def get_columns(period="Annual", grouped=False, group_by=None):

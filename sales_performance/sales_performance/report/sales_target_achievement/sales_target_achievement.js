@@ -330,7 +330,7 @@ frappe.query_reports["Sales Target Achievement"] = {
 			return `<strong style="color:#312e81;background:#e0e7ff;padding:3px 7px;border-radius:5px;display:inline-block">${formatted}</strong>`;
 		}
 		if (column.fieldname === "group_value") {
-			if (!data.is_group_row) return "";
+			if (!data.is_group_row && data._node_type !== "item_code") return "";
 			const styles = {
 				period: { label: __("PERIOD"), bg: "#dbeafe", fg: "#1e3a8a" },
 				territory: { label: __("TERRITORY"), bg: "#ffedd5", fg: "#9a3412" },
@@ -340,7 +340,7 @@ frappe.query_reports["Sales Target Achievement"] = {
 				item_code: { label: __("ITEM"), bg: "#cffafe", fg: "#155e75" },
 			};
 			const style = styles[data._node_type] || { label: "", bg: "#f1f5f9", fg: "#334155" };
-			const label = frappe.utils.escape_html(data._link_value || data.group_value || "");
+			const label = frappe.utils.escape_html(data._node_type === "item_code" ? (data.group_value || data._link_value || "") : (data._link_value || data.group_value || ""));
 			const doctype = { territory: "Territory", sales_person: "Sales Person", customer_group: "Customer Group", item_group: "Item Group", item_code: "Item" }[data._node_type];
 			let content = label;
 			if (doctype && data._link_value && frappe.utils.get_form_link) {
