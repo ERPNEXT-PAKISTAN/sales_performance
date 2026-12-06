@@ -93,6 +93,10 @@ def _set_has_roles(doctype, name):
 
 
 def _ensure_doctype_read(doctype):
+	# Standard DocType permissions are declared in this app's JSON. Do not try to
+	# rewrite those standard records on production sites with Developer Mode off.
+	if not frappe.conf.developer_mode:
+		return
 	if not frappe.db.exists("DocType", doctype):
 		return
 	doc = frappe.get_doc("DocType", doctype)
