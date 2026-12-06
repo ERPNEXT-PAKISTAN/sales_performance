@@ -18,7 +18,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Plan & Approve",
-   "link_count": 4,
+   "link_count": 5,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -106,7 +106,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Reports",
-   "link_count": 4,
+   "link_count": 6,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -117,6 +117,26 @@
    "label": "Sales Target Achievement",
    "link_count": 0,
    "link_to": "Sales Target Achievement",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales Target by Customer",
+   "link_count": 0,
+   "link_to": "Sales Target by Customer",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Sales Target by Territory and Customer",
+   "link_count": 0,
+   "link_to": "Sales Target by Territory and Customer",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"

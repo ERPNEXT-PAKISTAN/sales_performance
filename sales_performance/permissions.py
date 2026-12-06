@@ -34,6 +34,8 @@ PAGES = ["my-sales", "sales-performance-overview", "monthly-incentives", "incent
 
 REPORTS = [
 	"Sales Target Achievement",
+	"Sales Target by Customer",
+	"Sales Target by Territory and Customer",
 	"Sales Target by Territory",
 	"Sales Target Monthly Performance",
 	"Target Planning Audit",

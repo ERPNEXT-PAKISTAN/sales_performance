@@ -414,6 +414,18 @@ class TestPeriodBuckets(unittest.TestCase):
 		self.assertEqual(period_buckets("Quarterly", quarter=2), [("Q2", [4, 5, 6])])
 		self.assertEqual(period_buckets("Annual"), [("Annual", list(range(1, 13)))])
 
+	def test_selected_dates_limit_monthly_and_quarterly_buckets(self):
+		from datetime import date
+		from sales_performance.services.incentive_engine import filter_period_buckets_by_dates, period_buckets
+		self.assertEqual(
+			filter_period_buckets_by_dates(period_buckets("Monthly"), "Monthly", date(2026, 7, 1), date(2026, 11, 30)),
+			[("July", [7]), ("August", [8]), ("September", [9]), ("October", [10]), ("November", [11])],
+		)
+		self.assertEqual(
+			filter_period_buckets_by_dates(period_buckets("Quarterly"), "Quarterly", date(2026, 7, 1), date(2026, 11, 30)),
+			[("Q3", [7, 8, 9]), ("Q4", [10, 11, 12])],
+		)
+
 	def test_period_total_must_beat_target(self):
 		from sales_performance.services.incentive_engine import metrics_with_monthly_incentive
 

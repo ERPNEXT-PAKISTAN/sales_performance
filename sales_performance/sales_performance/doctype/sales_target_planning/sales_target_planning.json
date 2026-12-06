@@ -267,31 +267,31 @@
    "options": "Item Group Growth Rule"
   },
   {
+   "description": "Selected values limit all targets in this plan. An empty table includes all values in that dimension.",
    "fieldname": "scope_section",
    "fieldtype": "Section Break",
-   "label": "Plan Selections",
-   "description": "Selected values limit all targets in this plan. An empty table includes all values in that dimension."
+   "label": "Plan Selections"
   },
   {
+   "description": "Only these sales persons are included. Leave empty to include all.",
    "fieldname": "selected_sales_persons",
    "fieldtype": "Table",
    "label": "Selected Sales Persons",
-   "options": "Planning Sales Person",
-   "description": "Only these sales persons are included. Leave empty to include all."
+   "options": "Planning Sales Person"
   },
   {
+   "description": "Only these territories are included. Leave empty to include all.",
    "fieldname": "selected_territories",
    "fieldtype": "Table",
    "label": "Selected Territories",
-   "options": "Planning Territory",
-   "description": "Only these territories are included. Leave empty to include all."
+   "options": "Planning Territory"
   },
   {
+   "description": "Only these customer groups are included. Leave empty to include all.",
    "fieldname": "selected_customer_groups",
    "fieldtype": "Table",
    "label": "Selected Customer Groups",
-   "options": "Planning Customer Group",
-   "description": "Only these customer groups are included. Leave empty to include all."
+   "options": "Planning Customer Group"
   },
   {
    "collapsible": 1,
@@ -545,7 +545,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-13 11:00:10.555733",
+ "modified": "2026-12-05 22:49:00.090666",
  "modified_by": "Administrator",
  "module": "Sales Performance",
  "name": "Sales Target Planning",

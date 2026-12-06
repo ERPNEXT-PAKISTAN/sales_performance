@@ -396,6 +396,11 @@ frappe.query_reports["Sales Target by Territory"] = {
 		if (reportWrapper.length) reportWrapper.before(treeControls);
 	},
 	formatter(value, row, column, data, default_formatter) {
+		if (column.fieldname === "incentive_rate_percent") {
+			const rate = value == null || value === "" ? "" : `${format_number(flt(value), null, 2)}%`;
+			if (!rate || !data || flt(value) <= 0) return rate;
+			return `<span style="font-weight:700;color:#7c3aed">${rate}</span>`;
+		}
 		const formatted = (window.sales_performance && sales_performance.report_formatter)
 			? sales_performance.report_formatter(value, row, column, data, default_formatter)
 			: default_formatter(value, row, column, data);

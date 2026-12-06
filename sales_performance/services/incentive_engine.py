@@ -1,5 +1,7 @@
 """Resolve min/max incentive rates from achievement slabs. No payout storage."""
 
+from frappe.utils import getdate
+
 from sales_performance.services.numbers import nflt
 from sales_performance.services.plan_selection import applicable_plans
 from sales_performance.services.precision import get_incentive_precision, round_percent, round_qty
@@ -430,6 +432,23 @@ def period_selection_from_dates(period, month, quarter, from_date, to_date):
 	return month, quarter
 
 
+def filter_period_buckets_by_dates(buckets, period, from_date, to_date):
+	"""Keep only monthly or quarterly buckets that intersect the selected dates."""
+	if not from_date or not to_date:
+		return buckets
+	from_date = getdate(from_date)
+	to_date = getdate(to_date)
+	if from_date > to_date:
+		return buckets
+	if period == "Monthly":
+		return [bucket for bucket in buckets if from_date.month <= bucket[1][0] <= to_date.month]
+	if period == "Quarterly":
+		first_quarter = (from_date.month - 1) // 3 + 1
+		last_quarter = (to_date.month - 1) // 3 + 1
+		return [bucket for bucket in buckets if first_quarter <= int(bucket[0][1:]) <= last_quarter]
+	return buckets
+
+
 def combine_plan_months(rows, monthly_targets):
 	"""Combine active allocations for a grain while counting its actuals once."""
 	from sales_performance.services.distribution_engine import equal_monthly
@@ -527,6 +546,7 @@ def collect_period_incentive_rows(filters):
 		filters.get("period"), filters.get("month"), filters.get("quarter"), from_date, to_date
 	)
 	buckets = period_buckets(filters.get("period"), month, quarter)
+	buckets = filter_period_buckets_by_dates(buckets, filters.get("period"), from_date, to_date)
 	allowed_groups = None
 	if filters.get("item_group"):
 		allowed_groups = set(get_item_group_subtree_names(filters.item_group))
