@@ -19,14 +19,14 @@ from sales_performance.services.incentive_engine import (
 	scheme_settings,
 )
 from sales_performance.services.plan_selection import target_rows
-from sales_performance.services.access import scoped_filters, scope, is_admin, assignments
+from sales_performance.services.access import scoped_filters, scope, is_admin, assignments, has_company_wide_access
 from sales_performance.services.planning_engine import calendar_previous_year_dates, fiscal_year_dates
 
 
 @frappe.whitelist()
 def get_filter_options(company=None, fiscal_year=None, include_unplanned=False):
 	"""Selectable filter values shared by the sales-analysis pages."""
-	allowed = scope(company) if company or not is_admin() else None
+	allowed = scope(company) if company or not has_company_wide_access() else None
 	item_codes = selected_target_item_codes(company, fiscal_year) if company and fiscal_year else None
 	person_filters = {}
 	if allowed is not None:
@@ -35,7 +35,7 @@ def get_filter_options(company=None, fiscal_year=None, include_unplanned=False):
 	if item_codes is not None:
 		item_filters["name"] = ("in", item_codes or ("",))
 	return {
-		"companies": frappe.get_all("Company", order_by="name", pluck="name") if is_admin() else sorted({a.company for a in assignments()}),
+		"companies": frappe.get_all("Company", order_by="name", pluck="name") if has_company_wide_access() else sorted({a.company for a in assignments()}),
 		"fiscal_years": frappe.get_all("Fiscal Year", order_by="year_start_date desc", pluck="name"),
 		"sales_persons": frappe.get_all(
 			"Sales Person", filters=person_filters, order_by="name", pluck="name"
@@ -45,7 +45,7 @@ def get_filter_options(company=None, fiscal_year=None, include_unplanned=False):
 		"customer_groups": frappe.get_all(
 			"Customer Group", filters={"is_group": 0}, order_by="name", pluck="name"
 		),
-		"customers": frappe.get_list("Customer", filters={"disabled": 0}, order_by="name", pluck="name", limit_page_length=0) if is_admin() else [],
+		"customers": frappe.get_list("Customer", filters={"disabled": 0}, order_by="name", pluck="name", limit_page_length=0) if has_company_wide_access() else [],
 		"items": frappe.get_all("Item", filters=item_filters, order_by="name", pluck="name"),
 	}
 

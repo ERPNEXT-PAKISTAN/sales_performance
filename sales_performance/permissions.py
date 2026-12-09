@@ -13,15 +13,20 @@ CUSTOM_ROLES = [
 	"Sales Performance Admin",
 ]
 
-# Every desk user has All. Include it so the desktop icon and pages appear
-# even when custom roles were not assigned on a new site.
-DESK_ROLES = [
-	"System Manager",
-	"Sales User",
-	"Sales Manager",
-	"Accounts Manager",
-	*CUSTOM_ROLES,
-]
+# Workspace and Desktop Icon visibility roles are managed from the UI.
+DESK_ROLES = []
+
+
+def has_sales_performance_access():
+	"""Gate the Apps screen entry using the role list managed on its Workspace."""
+	if not frappe.db.exists("Workspace", "Sales Performance"):
+		return False
+	roles = frappe.get_all(
+		"Has Role",
+		filters={"parent": "Sales Performance", "parenttype": "Workspace"},
+		pluck="role",
+	)
+	return not roles or bool(set(roles).intersection(frappe.get_roles()))
 
 STANDARD_DOCTYPES = [
 	"Sales Target Planning",

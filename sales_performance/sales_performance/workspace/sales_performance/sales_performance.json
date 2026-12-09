@@ -1,12 +1,11 @@
 {
- "app": "sales_performance",
  "charts": [],
  "content": "[{\"id\": \"sp_header\", \"type\": \"header\", \"data\": {\"text\": \"Sales Performance\", \"col\": 12}}, {\"id\": \"sp_intro\", \"type\": \"paragraph\", \"data\": {\"text\": \"Plan targets, review achievement, and manage incentives from one workspace.\", \"col\": 12}}, {\"id\": \"sp_card_1\", \"type\": \"card\", \"data\": {\"card_name\": \"Plan & Approve\", \"col\": 3}}, {\"id\": \"sp_card_2\", \"type\": \"card\", \"data\": {\"card_name\": \"Performance\", \"col\": 3}}, {\"id\": \"sp_card_3\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 3}}, {\"id\": \"sp_card_4\", \"type\": \"card\", \"data\": {\"card_name\": \"Incentives & Setup\", \"col\": 3}}]",
  "creation": "2026-09-16 09:20:15.194028",
  "custom_blocks": [],
  "docstatus": 0,
  "doctype": "Workspace",
- "hide_custom": 0,
+ "hide_custom": 1,
  "icon": "chart-bar",
  "idx": 0,
  "indicator_color": "green",
@@ -231,54 +230,29 @@
    "type": "Link"
   }
  ],
- "modified": "2026-09-16 09:20:59.753690",
+ "modified": "2026-12-09 16:57:43.301260",
  "modified_by": "Administrator",
  "module": "Sales Performance",
  "name": "Sales Performance",
  "number_cards": [],
  "owner": "Administrator",
- "public": 1,
+ "parent_page": "Sales Performance",
+ "public": 0,
  "quick_lists": [],
  "roles": [
   {
-   "role": "All"
-  },
-  {
-   "role": "Desk User"
-  },
-  {
-   "role": "System Manager"
-  },
-  {
-   "role": "Sales User"
-  },
-  {
-   "role": "Sales Manager"
-  },
-  {
-   "role": "Accounts Manager"
-  },
-  {
-   "role": "Sales Target User"
-  },
-  {
-   "role": "Sales Target Manager"
-  },
-  {
-   "role": "Sales Target Approver"
+   "role": "Sales Performance Admin"
   },
   {
    "role": "Sales Performance Manager"
   },
   {
-   "role": "Sales Performance Admin"
-  },
-  {
-   "role": "Sales Target Editor"
+   "role": "System Manager"
   }
  ],
  "sequence_id": 0.0,
  "shortcuts": [],
+ "standard": 1,
  "title": "Sales Performance",
  "type": "Workspace"
 }

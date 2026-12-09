@@ -99,8 +99,9 @@
    "options": "Incentive Scheme Slab"
   }
  ],
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-05 22:49:00.781848",
+ "modified": "2026-12-09 18:02:21.974274",
  "modified_by": "Administrator",
  "module": "Sales Performance",
  "name": "Incentive Scheme",

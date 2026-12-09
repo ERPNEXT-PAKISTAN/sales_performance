@@ -10,6 +10,9 @@
   "column_break_1",
   "require_override_reason",
   "block_approval_without_price",
+  "access_roles_section",
+  "company_wide_access_roles",
+  "access_roles_defaults_initialized",
   "incentive_accounts_section",
   "incentive_expense_account",
   "incentive_payable_account",
@@ -56,6 +59,23 @@
    "label": "Block Approval Without Price"
   },
   {
+   "fieldname": "access_roles_section",
+   "fieldtype": "Section Break",
+   "label": "Company-wide Sales Performance Access"
+  },
+  {
+   "fieldname": "company_wide_access_roles",
+   "fieldtype": "Table",
+   "label": "Additional Roles Allowed to View Company Sales",
+   "options": "Sales Performance Access Role"
+  },
+  {
+   "fieldname": "access_roles_defaults_initialized",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Access Role Defaults Initialized"
+  },
+  {
    "fieldname": "incentive_accounts_section",
    "fieldtype": "Section Break",
    "label": "Incentive Accounting"
@@ -90,8 +110,9 @@
   }
  ],
  "issingle": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-05 22:49:01.042982",
+ "modified": "2026-12-09 18:02:22.196766",
  "modified_by": "Administrator",
  "module": "Sales Performance",
  "name": "Sales Performance Settings",

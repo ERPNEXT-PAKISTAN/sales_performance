@@ -29,6 +29,7 @@ def setup_sales_performance():
 	ensure_target_detail_trace_fields()
 	ensure_nonseasonal_distribution_default()
 	ensure_desktop()
+	ensure_company_wide_access_role_defaults()
 	from sales_performance.permissions import apply_sales_performance_roles
 
 	apply_sales_performance_roles()
@@ -81,6 +82,24 @@ def ensure_roles():
 			}
 		)
 		doc.insert(ignore_permissions=True)
+
+
+def ensure_company_wide_access_role_defaults():
+	"""Seed core office roles once; admins can edit the list in Sales Performance Settings."""
+	if not frappe.db.exists("DocType", "Sales Performance Settings"):
+		return
+	meta = frappe.get_meta("Sales Performance Settings")
+	if not meta.has_field("company_wide_access_roles") or not meta.has_field("access_roles_defaults_initialized"):
+		return
+	settings = frappe.get_doc("Sales Performance Settings")
+	if settings.access_roles_defaults_initialized:
+		return
+	if not settings.company_wide_access_roles:
+		for role in ("Accounts Manager", "Accounts User"):
+			if frappe.db.exists("Role", role):
+				settings.append("company_wide_access_roles", {"role": role})
+	settings.access_roles_defaults_initialized = 1
+	settings.save(ignore_permissions=True)
 
 
 def ensure_target_detail_trace_fields():
@@ -137,20 +156,8 @@ def ensure_target_detail_trace_fields():
 
 
 def ensure_desktop():
-	"""Frappe v16 desk home uses Desktop Icon + Workspace Sidebar, not Module Def."""
-	from frappe.desk.doctype.desktop_icon.desktop_icon import (
-		clear_desktop_icons_cache,
-		create_desktop_icons,
-	)
+	"""Import app pages and workspace without restoring the retiring desktop icon grid."""
 	from frappe.modules.import_file import import_file_by_path
-
-	for parts in (
-		("workspace_sidebar", "sales_performance.json"),
-		("desktop_icon", "sales_performance.json"),
-	):
-		path = frappe.get_app_path("sales_performance", *parts)
-		if path and os.path.exists(path):
-			import_file_by_path(path, force=True)
 
 	for page_name in ("my_sales", "sales_performance_overview", "incentive_dashboard", "monthly_incentives", "performance_analytics", "target_achievement", "achievement_graphics"):
 		page_json = frappe.get_app_path(
@@ -175,116 +182,11 @@ def ensure_desktop():
 		if path and os.path.exists(path):
 			import_file_by_path(path, force=True)
 
-	workspace = frappe.get_app_path(
-		"sales_performance", "sales_performance", "workspace", "sales_performance", "sales_performance.json"
-	)
-	if workspace and os.path.exists(workspace):
-		import_file_by_path(workspace, force=True)
-
 	_ensure_workspace_exists()
 
 	if frappe.db.exists("Workspace", "Sales Performance"):
-		frappe.db.set_value("Workspace", "Sales Performance", "public", 1)
 		frappe.db.set_value("Workspace", "Sales Performance", "is_hidden", 0)
 		frappe.db.set_value("Workspace", "Sales Performance", "icon", "chart-bar")
-
-	try:
-		create_desktop_icons()
-	except Exception:
-		frappe.log_error(title="Sales Performance desktop icon setup")
-
-	_force_desktop_icon()
-	_inject_icon_into_desktop_layouts()
-	clear_desktop_icons_cache()
-	frappe.cache.delete_key("desktop_icons")
-
-
-def _force_desktop_icon():
-	if not frappe.db.exists("Desktop Icon", "Sales Performance"):
-		return
-	values = {
-		"hidden": 0,
-		"standard": 1,
-		"icon_type": "App",
-		"link_type": "External",
-		"link": "/app/sales-performance",
-		"sidebar": "Sales Performance",
-		"logo_url": "/assets/sales_performance/images/sales-performance-logo.png",
-		"bg_color": "blue",
-		"icon": "chart-bar",
-		"idx": 1,
-		"parent_icon": "",
-		"app": "sales_performance",
-	}
-	for field, value in values.items():
-		frappe.db.set_value("Desktop Icon", "Sales Performance", field, value, update_modified=False)
-
-
-def _inject_icon_into_desktop_layouts():
-	import json
-
-	for name in frappe.get_all("Desktop Layout", pluck="name"):
-		doc = frappe.get_doc("Desktop Layout", name)
-		try:
-			layout = json.loads(doc.layout or "[]")
-		except Exception:
-			continue
-		if not isinstance(layout, list):
-			continue
-		if any(isinstance(row, dict) and row.get("label") == "Sales Performance" for row in layout):
-			continue
-		icon = frappe.get_doc("Desktop Icon", "Sales Performance")
-		layout.append(
-			{
-				"label": icon.label,
-				"icon_type": icon.icon_type,
-				"link_type": icon.link_type,
-				"link": icon.link,
-				"logo_url": icon.logo_url,
-				"icon": icon.icon,
-				"bg_color": icon.bg_color,
-				"hidden": 0,
-				"standard": 1,
-				"idx": icon.idx,
-				"name": icon.name,
-				"app": icon.app,
-			}
-		)
-		doc.layout = json.dumps(layout)
-		doc.flags.ignore_permissions = True
-		doc.save()
-
-
-def boot_session(bootinfo):
-	"""Put the app tile on desk even if a saved layout omitted it."""
-	icons = list(bootinfo.get("desktop_icons") or [])
-	if any(icon.get("label") == "Sales Performance" and not icon.get("hidden") for icon in icons):
-		return
-	if not frappe.db.exists("Desktop Icon", "Sales Performance"):
-		return
-	icon = frappe.get_doc("Desktop Icon", "Sales Performance")
-	icons.append(
-		{
-			"label": icon.label,
-			"bg_color": icon.bg_color,
-			"link": icon.link,
-			"link_type": icon.link_type,
-			"app": icon.app,
-			"icon_type": icon.icon_type,
-			"parent_icon": None,
-			"icon": icon.icon,
-			"link_to": icon.link_to,
-			"idx": icon.idx or 1,
-			"standard": 1,
-			"logo_url": icon.logo_url,
-			"hidden": 0,
-			"name": icon.name,
-			"restrict_removal": icon.restrict_removal,
-			"icon_image": icon.icon_image,
-		}
-	)
-	bootinfo.desktop_icons = icons
-
 
 def _ensure_workspace_exists():
 	if frappe.db.exists("Workspace", "Sales Performance"):

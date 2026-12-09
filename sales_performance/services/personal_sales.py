@@ -5,7 +5,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, getdate, now_datetime
 
-from sales_performance.services.access import assignments, is_admin, require_manager, scope
+from sales_performance.services.access import assignments, has_company_wide_access, is_admin, require_manager, scope
 from sales_performance.services.achievement_engine import compute_metrics
 from sales_performance.services.analysis_engine import payout_analysis
 from sales_performance.services.distribution_engine import MONTHS
@@ -32,11 +32,11 @@ def get_context():
     if frappe.session.user == "Guest":
         frappe.throw(_("Please sign in"), frappe.PermissionError)
     links = assignments()
-    companies = frappe.get_all("Company", order_by="name", pluck="name") if is_admin() else sorted({row.company for row in links})
+    companies = frappe.get_all("Company", order_by="name", pluck="name") if has_company_wide_access() else sorted({row.company for row in links})
     years = frappe.get_all("Fiscal Year", filters={"disabled": 0}, fields=["name", "year_start_date", "year_end_date"], order_by="year_start_date desc")
     return {"companies": companies, "fiscal_years": years, "admin": is_admin(),
             "mapped": bool(companies), "user": frappe.session.user,
-            "manager": is_admin() or any(row.include_team for row in links)}
+            "manager": has_company_wide_access() or any(row.include_team for row in links)}
 
 
 @frappe.whitelist()

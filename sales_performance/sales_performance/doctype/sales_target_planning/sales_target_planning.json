@@ -544,8 +544,9 @@
    "read_only": 1
   }
  ],
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-05 22:49:00.090666",
+ "modified": "2026-12-09 18:02:20.971731",
  "modified_by": "Administrator",
  "module": "Sales Performance",
  "name": "Sales Target Planning",

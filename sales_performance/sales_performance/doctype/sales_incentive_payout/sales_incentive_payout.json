@@ -306,8 +306,9 @@
   }
  ],
  "is_submittable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-05 22:49:00.514058",
+ "modified": "2026-12-09 18:02:21.557533",
  "modified_by": "Administrator",
  "module": "Sales Performance",
  "name": "Sales Incentive Payout",

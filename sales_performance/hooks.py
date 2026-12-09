@@ -15,21 +15,19 @@ app_include_css = [
 	"/assets/sales_performance/css/desk_dashboard.css",
 ]
 app_include_js = [
-	"/assets/sales_performance/js/desktop_icon.js",
 	"/assets/sales_performance/js/sp_runtime.js",
 	"/assets/sales_performance/js/sales_views.js",
 ]
 
 after_install = "sales_performance.install.after_install"
 after_migrate = "sales_performance.install.after_migrate"
-boot_session = "sales_performance.install.boot_session"
-
 add_to_apps_screen = [
 	{
 		"name": "sales_performance",
 		"logo": app_logo_url,
 		"title": app_title,
 		"route": app_home,
+		"has_permission": "sales_performance.permissions.has_sales_performance_access",
 	}
 ]
 
