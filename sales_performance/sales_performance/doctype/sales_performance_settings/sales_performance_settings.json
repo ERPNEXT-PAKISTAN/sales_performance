@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-09-15 00:28:07.083564",
+ "creation": "2026-12-09 19:03:01.221325",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -112,7 +112,7 @@
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-09 18:02:22.196766",
+ "modified": "2026-12-12 00:27:27.689031",
  "modified_by": "Administrator",
  "module": "Sales Performance",
  "name": "Sales Performance Settings",
